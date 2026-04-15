@@ -559,6 +559,7 @@
     #fab-share{bottom:calc(86px + env(safe-area-inset-bottom))}
   }
 
+  /* ========== MOBILE FIXES (MAX-WIDTH 900PX & 640PX) ========== */
   @media (max-width: 900px){
     .hero-grid,.story-grid{grid-template-columns:1fr}
     .hero-art{min-height:420px}
@@ -573,8 +574,42 @@
     .hero-actions{flex-direction:column}
     .btn{width:100%}
     .hero-art{min-height:380px}
-    .hero-monogram{width:min(340px,84vw)}
-    .mono-mark{font-size:clamp(2.8rem,12vw,4rem)}
+    .hero-monogram{width:min(280px, 75vw);margin:0 auto}
+    /* Hide outer rings on very small screens for cleaner look (optional) */
+    .mono-ring, .mono-ring::before, .mono-ring::after {
+      display: none;
+    }
+    .mono-core {
+      width: 100%;
+    }
+    .mono-mark{font-size:clamp(2.5rem, 10vw, 3.5rem)}
+    /* Fix overflowing decorative circle */
+    .hero-bloom {
+      inset: 5% 2% !important;
+      border-radius: 48% 52% 44% 56% / 50% 45% 55% 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(247,205,184,0.9), transparent 38%);
+    }
+    /* Reposition floating flowers to corners so they don't cover text */
+    .hero-flower {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+    }
+    .flower-a { top: 2%; left: 2%; }
+    .flower-b { top: 2%; right: 2%; }
+    .flower-c { bottom: 2%; left: 2%; }
+    .flower-d { bottom: 2%; right: 2%; }
+    /* Ensure bottom card is well spaced */
+    .ornament-card {
+      margin-top: 1.5rem;
+      width: calc(100% - 1rem);
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      padding: 0.8rem;
+    }
     .timeline-card{grid-template-columns:1fr;text-align:center}
     .timeline-time{text-align:center}
     .timeline-icon{margin:0 auto}
@@ -582,7 +617,6 @@
     .sec-title{font-size:2rem}
     .modal{padding:1rem .9rem}
     #qr{width:160px;height:160px}
-    .ornament-card{padding:.95rem}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
